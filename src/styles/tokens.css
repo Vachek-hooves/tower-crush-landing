@@ -1,0 +1,34 @@
+:root {
+  /* Primary palette */
+  --color-accent: #ff8a1e; /* core orange */
+  --color-accent-deep: #e9601a; /* deep orange / rim light */
+  --color-accent-light: #ffb347; /* highlight orange */
+  --color-crown: #ffc93c; /* gold crown accent */
+
+  /* Secondary palette */
+  --color-purple: #6a2fa8; /* banner / flag purple */
+  --color-purple-deep: #3d1a63;
+
+  /* Neutrals */
+  --color-bg: #0a0a0d; /* page background, near-black */
+  --color-bg-raised: #141418; /* card background */
+  --color-bg-raised-2: #1b1b20;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-white: #ffffff;
+  --color-text: #e8e8ec;
+  --color-muted: #9b9ba3;
+
+  /* Typography */
+  --font-display: 'Anton', 'Arial Black', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout */
+  --container-width: 1200px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.35);
+  --shadow-button: 0 8px 24px rgba(255, 138, 30, 0.35);
+}

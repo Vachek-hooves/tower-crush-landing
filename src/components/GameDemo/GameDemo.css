@@ -1,0 +1,338 @@
+.game-demo {
+  padding: 90px 0;
+}
+
+.game-demo__intro {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 40px;
+}
+
+/* Phone frame */
+.game-demo__phone {
+  position: relative;
+  width: 320px;
+  margin: 0 auto;
+  padding: 16px 14px 26px;
+  background: linear-gradient(160deg, #2e2e33 0%, #0e0e10 100%);
+  border-radius: 46px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.game-demo__notch {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 22px;
+  background: #000;
+  border-radius: 0 0 16px 16px;
+  z-index: 5;
+}
+
+.game-demo__screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 9 / 19.5;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #000;
+}
+
+.game-demo__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 15%;
+  filter: brightness(0.6) saturate(1.05);
+}
+
+.game-demo__screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.6) 0%,
+    rgba(0, 0, 0, 0.05) 20%,
+    rgba(0, 0, 0, 0.05) 52%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+  pointer-events: none;
+}
+
+.game-demo__statusbar,
+.game-demo__hud,
+.game-demo__scene,
+.game-demo__controls,
+.game-demo__win,
+.game-demo__tabbar {
+  position: relative;
+  z-index: 2;
+}
+
+.game-demo__statusbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.game-demo__statusbar-icons {
+  display: flex;
+  gap: 5px;
+  font-size: 10px;
+}
+
+.game-demo__hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 0;
+}
+
+.game-demo__coin,
+.game-demo__stage-label {
+  font-family: 'Barlow Condensed', var(--font-body);
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.game-demo__stage-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.game-demo__lives {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.game-demo__scene {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+
+.game-demo__rig {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 68px;
+  z-index: 2;
+  will-change: transform;
+}
+
+.game-demo__rig-tilt {
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.game-demo__rig-tilt img {
+  width: 68px;
+  height: auto;
+  display: block;
+}
+
+.game-demo__rig-tilt.is-charged img {
+  filter: drop-shadow(0 0 12px rgba(255, 185, 70, 0.95)) brightness(1.12);
+  animation: chargePulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes chargePulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.game-demo__tower {
+  max-height: 70%;
+  max-width: 85%;
+  width: auto;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+}
+
+.game-demo__scene.is-hitting .game-demo__tower {
+  animation: demoShake 0.4s ease;
+}
+
+.game-demo__popup {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Barlow Condensed', var(--font-body);
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--color-accent);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  animation: popupFloat 0.9s ease forwards;
+  pointer-events: none;
+  z-index: 3;
+  white-space: nowrap;
+}
+
+.game-demo__popup.is-miss {
+  color: #ff6b6b;
+}
+
+@keyframes demoShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px) rotate(-1deg);
+  }
+  40% {
+    transform: translateX(4px) rotate(1deg);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes popupFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -40px);
+  }
+}
+
+.game-demo__controls {
+  padding: 0 16px 10px;
+}
+
+.game-demo__hint {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.game-demo__release {
+  width: 100%;
+  justify-content: center;
+  font-size: 16px;
+  padding: 13px;
+}
+
+.game-demo__win {
+  text-align: center;
+  padding: 6px 16px 12px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.game-demo__win h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 6px;
+}
+
+.game-demo__win p {
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0;
+  font-size: 14px;
+}
+
+.game-demo__win--over h3 {
+  color: #ff6b6b;
+}
+
+.game-demo__win-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.game-demo__win-actions .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.game-demo__tabbar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 4px;
+  background: rgba(8, 8, 11, 0.88);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.game-demo__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 8px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.game-demo__tab-icon {
+  font-size: 15px;
+}
+
+.game-demo__tab.is-active {
+  color: var(--color-accent);
+}
+
+.game-demo__home-indicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 380px) {
+  .game-demo__phone {
+    width: 260px;
+  }
+}
