@@ -2,9 +2,17 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(10, 10, 13, 0.85);
+  background: rgba(10, 10, 13, 0.7);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid transparent;
+  box-shadow: none;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header.is-scrolled {
+  background: rgba(10, 10, 13, 0.92);
+  border-bottom-color: var(--color-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 .header__inner {
@@ -13,11 +21,29 @@
   justify-content: space-between;
   gap: 24px;
   height: 76px;
+  transition: height 0.3s ease;
+}
+
+.header.is-scrolled .header__inner {
+  height: 66px;
 }
 
 .header__logo img {
   height: 36px;
   width: auto;
+  transition: height 0.3s ease;
+}
+
+.header.is-scrolled .header__logo img {
+  height: 30px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .header__inner,
+  .header__logo img {
+    transition: none;
+  }
 }
 
 .header__nav {

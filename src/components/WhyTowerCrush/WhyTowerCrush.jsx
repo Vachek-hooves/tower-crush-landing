@@ -2,6 +2,7 @@ import iconCamera from '../../assets/icon-camera.png'
 import iconJoystick from '../../assets/icon-joystick.png'
 import iconMedal from '../../assets/icon-medal.png'
 import iconLink from '../../assets/icon-link.png'
+import Reveal from '../Reveal/Reveal.jsx'
 import './WhyTowerCrush.css'
 
 const FEATURES = [
@@ -31,21 +32,21 @@ function WhyTowerCrush() {
   return (
     <section className="why" id="why">
       <div className="container">
-        <div className="why__intro">
+        <Reveal className="why__intro">
           <p className="eyebrow">Why Tower Crush</p>
           <h2 className="section-title">
             A game with a <span className="accent">strong identity</span>
           </h2>
-        </div>
+        </Reveal>
         <div className="why__grid">
-          {FEATURES.map(({ icon, title, desc }) => (
-            <div className="why-card" key={title}>
+          {FEATURES.map(({ icon, title, desc }, i) => (
+            <Reveal className="why-card" key={title} delay={i * 90}>
               <span className="why-card__icon">
                 <img src={icon} alt="" />
               </span>
               <h3>{title}</h3>
               <p>{desc}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

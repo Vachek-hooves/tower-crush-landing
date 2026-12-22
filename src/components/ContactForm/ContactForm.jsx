@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore'
 import { db } from '../../config/firebase.js'
+import Reveal from '../Reveal/Reveal.jsx'
 import './ContactForm.css'
 
 const PARTNERSHIP_TYPES = ['Publishing', 'Distribution', 'Co-development', 'Other']
@@ -30,7 +31,7 @@ function ContactForm() {
   return (
     <section className="contact" id="contact">
       <div className="container contact__inner">
-        <div className="contact__intro">
+        <Reveal className="contact__intro">
           <p className="eyebrow">Contact</p>
           <h2 className="section-title">
             Let's <span className="accent">connect</span>
@@ -38,7 +39,7 @@ function ContactForm() {
           <p className="section-desc">
             Tell us a little about your company and how we can collaborate.
           </p>
-        </div>
+        </Reveal>
 
         {status === 'sent' ? (
           <div className="contact__success">
@@ -46,7 +47,7 @@ function ContactForm() {
             <p>We've received your inquiry and will get back to you soon.</p>
           </div>
         ) : (
-          <form className="contact__form" onSubmit={handleSubmit}>
+          <Reveal as="form" className="contact__form" delay={120} onSubmit={handleSubmit}>
             <div className="contact__row">
               <label>
                 Full Name <span>*</span>
@@ -90,7 +91,7 @@ function ContactForm() {
                 </p>
               )}
             </div>
-          </form>
+          </Reveal>
         )}
       </div>
     </section>

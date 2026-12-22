@@ -25,12 +25,43 @@
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-card);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 138, 30, 0.35);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+}
+
+.about-card__image {
+  overflow: hidden;
 }
 
 .about-card img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.about-card:hover img {
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-card,
+  .about-card img {
+    transition: none;
+  }
+
+  .about-card:hover {
+    transform: none;
+  }
+
+  .about-card:hover img {
+    transform: none;
+  }
 }
 
 .about-card__body {

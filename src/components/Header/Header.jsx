@@ -1,4 +1,5 @@
 import logoWordmark from '../../assets/logo-wordmark.png'
+import { useScrollY } from '../../hooks/useScrollY.js'
 import './Header.css'
 
 const NAV_LINKS = [
@@ -10,8 +11,11 @@ const NAV_LINKS = [
 ]
 
 function Header() {
+  const scrollY = useScrollY()
+  const isScrolled = scrollY > 10
+
   return (
-    <header className="header">
+    <header className={`header ${isScrolled ? 'is-scrolled' : ''}`}>
       <div className="container header__inner">
         <a href="#top" className="header__logo">
           <img src={logoWordmark} alt="Tower Crush" />

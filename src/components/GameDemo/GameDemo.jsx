@@ -6,6 +6,7 @@ import towerStage3 from '../../assets/tower-stage-3.png'
 import towerStage4 from '../../assets/tower-stage-4.png'
 import towerStage5 from '../../assets/tower-stage-5.png'
 import gameBg from '../../assets/hero-bg.jpg'
+import Reveal from '../Reveal/Reveal.jsx'
 import './GameDemo.css'
 
 const TABS = [
@@ -205,7 +206,7 @@ function GameDemo() {
   return (
     <section className="game-demo" id="demo">
       <div className="container">
-        <div className="game-demo__intro">
+        <Reveal className="game-demo__intro">
           <p className="eyebrow">Play the demo</p>
           <h2 className="section-title">
             Swing it. <span className="accent">Smash it.</span>
@@ -214,7 +215,7 @@ function GameDemo() {
             Release right as the hammer swings through center to drop it straight onto the
             tower.
           </p>
-        </div>
+        </Reveal>
 
         <div className="game-demo__phone">
           <div className="game-demo__notch" />

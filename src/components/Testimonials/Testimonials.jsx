@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { addDoc, collection, getDocs, query, serverTimestamp, where } from 'firebase/firestore'
 import { db } from '../../config/firebase.js'
+import Reveal from '../Reveal/Reveal.jsx'
 import './Testimonials.css'
 
 const SAMPLE_REVIEWS = [
@@ -87,7 +88,7 @@ function Testimonials() {
   return (
     <section className="testimonials" id="reviews">
       <div className="container">
-        <div className="testimonials__head">
+        <Reveal as="div" className="testimonials__head">
           <div>
             <p className="eyebrow">Testimonials</p>
             <h2 className="section-title">
@@ -119,7 +120,7 @@ function Testimonials() {
               </button>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {showForm && (
           <form className="review-form" onSubmit={handleSubmit}>
@@ -156,7 +157,11 @@ function Testimonials() {
 
         <div className="testimonials__grid">
           {visible.map((review, i) => (
-            <article className="review-card" key={`${review.name}-${i}-${start}`}>
+            <article
+              className="review-card"
+              key={`${review.name}-${i}-${start}`}
+              style={{ '--card-delay': `${i * 90}ms` }}
+            >
               <span className="review-card__quote">“</span>
               {review.isSample && <p className="review-card__label">Sample review</p>}
               <p className="review-card__text">{review.quote}</p>

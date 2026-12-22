@@ -11,6 +11,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
+  will-change: transform;
 }
 
 .hero__bg img {
@@ -86,6 +87,67 @@
   border-radius: 50%;
   background: var(--color-accent);
   box-shadow: 0 0 0 4px rgba(255, 138, 30, 0.2);
+  animation: scrollDotPulse 1.8s ease-in-out infinite;
+}
+
+/* Hero content fades/floats up once on load, staggered line by line. */
+.hero__in {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: heroIn 0.9s cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+}
+
+.hero__in-1 {
+  animation-delay: 0.05s;
+}
+
+.hero__in-2 {
+  animation-delay: 0.16s;
+}
+
+.hero__in-3 {
+  animation-delay: 0.3s;
+}
+
+.hero__in-4 {
+  animation-delay: 0.42s;
+}
+
+.hero__in-5 {
+  animation-delay: 0.56s;
+}
+
+@keyframes heroIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scrollDotPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(255, 138, 30, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 138, 30, 0.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__bg {
+    transition: none;
+  }
+
+  .hero__in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero__scroll-dot {
+    animation: none;
+  }
 }
 
 @media (max-width: 760px) {

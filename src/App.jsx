@@ -7,10 +7,12 @@ import Testimonials from './components/Testimonials/Testimonials.jsx'
 import CtaBanner from './components/CtaBanner/CtaBanner.jsx'
 import ContactForm from './components/ContactForm/ContactForm.jsx'
 import Footer from './components/Footer/Footer.jsx'
+import ScrollProgress from './components/ScrollProgress/ScrollProgress.jsx'
 
 function App() {
   return (
     <>
+      <ScrollProgress />
       <Header />
       <main>
         <Hero />

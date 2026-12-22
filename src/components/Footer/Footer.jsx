@@ -1,4 +1,5 @@
 import logoWordmark from '../../assets/logo-wordmark.png'
+import Reveal from '../Reveal/Reveal.jsx'
 import './Footer.css'
 
 const LINKS = [
@@ -12,7 +13,7 @@ const LINKS = [
 function Footer() {
   return (
     <footer className="footer">
-      <div className="container footer__inner">
+      <Reveal as="div" className="container footer__inner">
         <div className="footer__brand">
           <img src={logoWordmark} alt="Tower Crush" />
           <p>A bold social arcade experience.</p>
@@ -27,7 +28,7 @@ function Footer() {
         <a className="footer__email" href="#contact">
           Get in touch ↗
         </a>
-      </div>
+      </Reveal>
       <div className="container footer__bottom">
         © {new Date().getFullYear()} Tower Crush. All rights reserved.
       </div>

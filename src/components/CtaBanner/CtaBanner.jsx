@@ -1,11 +1,13 @@
 import ctaArt from '../../assets/cta-art.jpg'
+import Reveal from '../Reveal/Reveal.jsx'
 import './CtaBanner.css'
 
 function CtaBanner() {
   return (
     <section className="cta-banner">
+      <div className="cta-banner__glow" aria-hidden="true" />
       <div className="cta-banner__inner">
-        <div className="cta-banner__text">
+        <Reveal as="div" className="cta-banner__text">
           <h2 className="section-title">
             Let's build something <span className="accent">powerful.</span>
           </h2>
@@ -16,10 +18,10 @@ function CtaBanner() {
           <a href="#contact" className="btn btn-primary">
             Start a conversation ↗
           </a>
-        </div>
-        <div className="cta-banner__image">
+        </Reveal>
+        <Reveal as="div" className="cta-banner__image" delay={120}>
           <img src={ctaArt} alt="" />
-        </div>
+        </Reveal>
       </div>
     </section>
   )

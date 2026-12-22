@@ -64,6 +64,7 @@ a {
 }
 
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -77,8 +78,27 @@ a {
   border: none;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.15s ease;
   white-space: nowrap;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.65s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
 }
 
 .btn:active {
@@ -93,6 +113,7 @@ a {
 
 .btn-primary:hover {
   filter: brightness(1.08);
+  box-shadow: 0 12px 32px rgba(255, 138, 30, 0.5);
 }
 
 .btn-outline {
@@ -104,4 +125,39 @@ a {
 .btn-outline:hover {
   border-color: var(--color-white);
   background: rgba(255, 255, 255, 0.06);
+}
+
+/* Scroll-reveal: fades/slides elements in once as they enter the viewport.
+   See src/components/Reveal/Reveal.jsx. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.16, 0.84, 0.44, 1), transform 0.7s cubic-bezier(0.16, 0.84, 0.44, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .btn::after {
+    display: none;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
 }
