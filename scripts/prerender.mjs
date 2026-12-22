@@ -25,7 +25,11 @@ async function run() {
   })
   try {
     const page = await browser.newPage()
-    await page.goto(url, { waitUntil: 'networkidle0', timeout: 30000 })
+    // Not 'networkidle0': Firestore opens a long-lived Listen long-poll
+    // connection on load that never settles, so the page would never be
+    // considered network-idle. waitForSelector below is what actually
+    // confirms the real content rendered.
+    await page.goto(url, { waitUntil: 'load', timeout: 30000 })
     await page.waitForSelector('.hero__title', { timeout: 15000 })
 
     const html = await page.content()
