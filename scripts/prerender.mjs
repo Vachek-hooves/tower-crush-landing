@@ -25,6 +25,12 @@ async function run() {
   })
   try {
     const page = await browser.newPage()
+    // Keep Google Analytics from counting every build as a visit.
+    await page.setRequestInterception(true)
+    page.on('request', (request) => {
+      if (/googletagmanager\.com|google-analytics\.com/.test(request.url())) request.abort()
+      else request.continue()
+    })
     // Not 'networkidle0': Firestore opens a long-lived Listen long-poll
     // connection on load that never settles, so the page would never be
     // considered network-idle. waitForSelector below is what actually
